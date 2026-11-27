@@ -2,8 +2,10 @@ import { expect, test } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
+test('renders identity and action controls', () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeDefined();
+  expect(screen.getByText(/middle/i)).toBeDefined();
+  expect(screen.getByRole('button', { name: /idle/i })).toBeDefined();
+  expect(screen.getByRole('button', { name: /clash/i })).toBeDefined();
+  expect(screen.getByRole('button', { name: /skill 3/i })).toBeDefined();
 });

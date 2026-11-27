@@ -1,31 +1,660 @@
-.App {
-  text-align: center;
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Montserrat:wght@500;600;700&display=swap');
+
+:root {
+  --ink: #15161b;
+  --gold: #d6b45d;
+  --red: #8c2d2d;
+  --cream: #e7dfc9;
 }
 
-.App-logo {
-  height: 40vmin;
+* {
+  box-sizing: border-box;
+}
+
+button {
+  font: inherit;
+}
+
+.limbus-page {
+  min-height: 100vh;
+  overflow: hidden;
+  position: relative;
+  display: grid;
+  place-items: center;
+  color: var(--cream);
+  background:
+    radial-gradient(circle at 50% 42%, rgba(113, 104, 79, 0.16), transparent 24rem),
+    linear-gradient(135deg, rgba(255,255,255,0.025) 25%, transparent 25%) 0 0 / 24px 24px,
+    #0e0f13;
+}
+
+.limbus-page::before,
+.limbus-page::after {
+  content: '';
+  position: absolute;
+  inset: 18px;
+  border: 1px solid rgba(214, 180, 93, 0.12);
   pointer-events: none;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.limbus-page::after {
+  inset: 28px;
+  border-color: rgba(255, 255, 255, 0.025);
+}
+
+.ambient {
+  position: absolute;
+  width: 28vw;
+  height: 28vw;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.12;
+}
+
+.ambient-left {
+  left: -15vw;
+  bottom: -10vw;
+  background: #8d2c29;
+}
+
+.ambient-right {
+  right: -12vw;
+  top: -8vw;
+  background: #c4a66b;
+}
+
+.showcase {
+  width: min(760px, calc(100vw - 40px));
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.title-block {
+  position: absolute;
+  z-index: 5;
+  top: 10px;
+  left: 50%;
+  width: 100%;
+  transform: translateX(-50%);
+  text-align: center;
+  pointer-events: none;
 }
 
-.heart {
-  color: #ff0000;
+.eyebrow {
+  margin: 0 0 2px;
+  color: var(--gold);
+  font: 700 10px/1 'Montserrat', sans-serif;
+  letter-spacing: 0.48em;
+  text-transform: uppercase;
 }
 
-.small {
-  font-size: 0.75rem;
+.title-block h1 {
+  margin: 0;
+  font: 800 clamp(28px, 5vw, 48px)/1 'Cinzel', serif;
+  letter-spacing: 0.08em;
+  text-shadow: 0 4px 20px #000;
+}
+
+.title-block h1 span {
+  color: var(--gold);
+}
+
+.stage {
+  width: 100%;
+  height: 610px;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(214, 180, 93, 0.24);
+  mask-image: linear-gradient(to bottom, transparent 0, black 8%, black 92%, transparent 100%);
+}
+
+.moon {
+  position: absolute;
+  left: 50%;
+  top: 34%;
+  width: 390px;
+  height: 390px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 48% 42%, rgba(230, 218, 184, 0.95), rgba(183, 171, 142, 0.65) 58%, rgba(74, 69, 59, 0.12) 70%);
+  box-shadow: 0 0 70px rgba(209, 190, 141, 0.12);
+  opacity: 0.28;
+}
+
+.stage-line {
+  position: absolute;
+  width: 130%;
+  height: 1px;
+  left: -15%;
+  bottom: 106px;
+  background: linear-gradient(90deg, transparent, rgba(214, 180, 93, 0.5), transparent);
+  transform: rotate(-3deg);
+}
+
+.speed-lines {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: repeating-linear-gradient(165deg, transparent 0 28px, rgba(214, 180, 93, 0.15) 29px 30px, transparent 31px 54px);
+}
+
+.floor-shadow {
+  position: absolute;
+  width: 300px;
+  height: 28px;
+  left: 50%;
+  bottom: 82px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.72);
+  filter: blur(8px);
+}
+
+.character {
+  position: absolute;
+  width: min(560px, 74vw);
+  height: 500px;
+  left: 50%;
+  bottom: 58px;
+  display: grid;
+  place-items: center;
+  transform: translateX(-50%);
+  transform-origin: 50% 82%;
+  z-index: 3;
+  filter: drop-shadow(0 18px 12px rgba(0, 0, 0, 0.5));
+}
+
+.character.action-clash,
+.character.action-1,
+.character.action-2,
+.character.action-3 {
+  transform: translateX(-50%);
+  animation: none;
+}
+
+.character img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+}
+
+.head {
+  position: absolute;
+  z-index: 8;
+  width: 94px;
+  height: 112px;
+  left: 63px;
+  top: 34px;
+}
+
+.face {
+  position: absolute;
+  z-index: 4;
+  width: 66px;
+  height: 82px;
+  left: 14px;
+  top: 18px;
+  border-radius: 48% 48% 44% 44%;
+  background: linear-gradient(135deg, #ead4bc 0%, #cba995 100%);
+  border: 2px solid #4a3932;
+  box-shadow: inset -8px -5px 12px rgba(92, 58, 45, 0.18);
+}
+
+.eye {
+  position: absolute;
+  width: 15px;
+  height: 4px;
+  top: 38px;
+  background: #251d1a;
+  border-radius: 50%;
+}
+
+.eye-left { left: 9px; transform: rotate(7deg); }
+.eye-right { right: 8px; transform: rotate(-7deg); }
+
+.hair-back {
+  position: absolute;
+  z-index: 3;
+  width: 90px;
+  height: 104px;
+  left: 2px;
+  top: 0;
+  border-radius: 48% 48% 28% 28%;
+  background: #292323;
+  border: 2px solid #171414;
+}
+
+.hair-top {
+  position: absolute;
+  z-index: 6;
+  width: 82px;
+  height: 42px;
+  left: 7px;
+  top: 2px;
+  border-radius: 70% 44% 60% 20%;
+  background:
+    linear-gradient(145deg, transparent 42%, #171414 43% 49%, transparent 50%) 0 0 / 28px 32px,
+    #3b3232;
+  clip-path: polygon(0 30%, 12% 5%, 27% 29%, 45% 0, 63% 24%, 83% 4%, 100% 18%, 96% 100%, 0 92%);
+}
+
+.hair-lock {
+  position: absolute;
+  z-index: 7;
+  width: 26px;
+  height: 58px;
+  top: 19px;
+  background: #302828;
+  clip-path: polygon(0 0, 100% 0, 72% 100%, 38% 75%);
+}
+
+.lock-left { left: 4px; transform: rotate(8deg); }
+.lock-right { right: 2px; transform: rotate(-8deg) scaleX(-1); }
+
+.body {
+  position: absolute;
+  z-index: 5;
+  width: 142px;
+  height: 190px;
+  left: 39px;
+  top: 128px;
+  background: #2b2d31;
+  border: 3px solid #17181b;
+  clip-path: polygon(18% 0, 82% 0, 100% 100%, 0 100%);
+  box-shadow: inset 14px 0 18px rgba(255, 255, 255, 0.025), inset -12px 0 16px rgba(0, 0, 0, 0.18);
+}
+
+.coat-collar {
+  position: absolute;
+  width: 72px;
+  height: 48px;
+  left: 32px;
+  top: -2px;
+  background: #17191d;
+  clip-path: polygon(0 0, 50% 38%, 100% 0, 82% 100%, 50% 66%, 18% 100%);
+}
+
+.shirt {
+  position: absolute;
+  width: 34px;
+  height: 93px;
+  left: 52px;
+  top: 24px;
+  background: #ddd5be;
+  clip-path: polygon(0 0, 100% 0, 78% 100%, 22% 100%);
+}
+
+.tie {
+  position: absolute;
+  width: 20px;
+  height: 92px;
+  left: 59px;
+  top: 28px;
+  background: #721f20;
+  clip-path: polygon(50% 0, 100% 12%, 62% 100%, 38% 100%, 0 12%);
+}
+
+.coat-button {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  right: 42px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 1px solid #766138;
+}
+
+.button-one { top: 88px; }
+.button-two { top: 112px; }
+
+.coat-tail {
+  position: absolute;
+  z-index: 4;
+  width: 82px;
+  height: 180px;
+  top: 267px;
+  background: #27292d;
+  border: 3px solid #17181b;
+}
+
+.coat-tail-back {
+  left: 38px;
+  transform: rotate(7deg);
+  clip-path: polygon(20% 0, 100% 0, 72% 100%, 0 92%);
+}
+
+.coat-tail-front {
+  right: 31px;
+  transform: rotate(-5deg);
+  clip-path: polygon(0 0, 80% 0, 100% 92%, 28% 100%);
+}
+
+.leg {
+  position: absolute;
+  z-index: 3;
+  width: 44px;
+  height: 155px;
+  top: 302px;
+  background: #1d2024;
+  border: 2px solid #111216;
+}
+
+.leg span {
+  position: absolute;
+  width: 58px;
+  height: 22px;
+  bottom: -2px;
+  background: #111217;
+  border: 2px solid #08090b;
+  clip-path: polygon(12% 0, 86% 0, 100% 78%, 84% 100%, 0 100%, 0 35%);
+}
+
+.leg-back { left: 58px; transform: rotate(4deg); }
+.leg-back span { right: 4px; }
+.leg-front { right: 55px; transform: rotate(-3deg); }
+.leg-front span { left: 0; }
+
+.arm {
+  position: absolute;
+  z-index: 7;
+  width: 42px;
+  height: 158px;
+  top: 142px;
+  background: #292b2f;
+  border: 3px solid #17181b;
+  transform-origin: 50% 12%;
+}
+
+.arm span {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  bottom: -27px;
+  left: 1px;
+  border-radius: 45%;
+  background: #bea590;
+  border: 2px solid #4a3932;
+}
+
+.arm-back { left: 24px; transform: rotate(12deg); }
+.arm-front { right: 20px; transform: rotate(-12deg); }
+
+.weapon {
+  position: absolute;
+  z-index: 9;
+  width: 46px;
+  height: 300px;
+  right: -2px;
+  top: 84px;
+  transform-origin: 50% 85%;
+  transform: rotate(-29deg);
+}
+
+.blade {
+  position: absolute;
+  width: 18px;
+  height: 214px;
+  left: 14px;
+  top: 0;
+  background: linear-gradient(90deg, #4d5158, #ddd8c7 48%, #777b80);
+  clip-path: polygon(50% 0, 100% 12%, 78% 100%, 22% 100%, 0 12%);
+  border: 1px solid #17181b;
+}
+
+.guard {
+  position: absolute;
+  width: 52px;
+  height: 12px;
+  left: -3px;
+  top: 208px;
+  background: var(--gold);
+  border: 2px solid #695a38;
+  clip-path: polygon(10% 0, 90% 0, 100% 100%, 0 100%);
+}
+
+.grip {
+  position: absolute;
+  width: 15px;
+  height: 78px;
+  left: 16px;
+  top: 218px;
+  background: repeating-linear-gradient(to bottom, #35201f 0 8px, #9a7b51 9px 12px);
+  border: 2px solid #17181b;
+}
+
+.aura {
+  position: absolute;
+  z-index: 1;
+  width: 260px;
+  height: 260px;
+  left: -20px;
+  top: 100px;
+  border: 1px solid rgba(214, 180, 93, 0.1);
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.action-menu {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  width: min(620px, 100%);
+  margin-top: -5px;
+}
+
+.action-menu button {
+  height: 58px;
+  border: 1px solid rgba(214, 180, 93, 0.28);
+  background: rgba(24, 25, 29, 0.92);
+  color: #aaa18b;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font: 700 11px/1 'Montserrat', sans-serif;
+  transition: 180ms ease;
+  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+}
+
+.action-menu button strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--gold);
+  font: 800 18px/1 'Cinzel', serif;
+}
+
+.action-menu button:hover {
+  transform: translateY(-3px);
+  border-color: rgba(214, 180, 93, 0.65);
+  color: var(--cream);
+  background: #25262b;
+}
+
+.action-menu button.active {
+  color: #17181b;
+  border-color: var(--gold);
+  background: var(--gold);
+  box-shadow: 0 8px 24px rgba(214, 180, 93, 0.12);
+}
+
+.action-menu button.active strong {
+  color: #4a3b20;
+}
+
+@keyframes idle-breath {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-5px) scale(1.008); }
+}
+
+.action-clash {
+  animation: clash 620ms cubic-bezier(.2,.8,.2,1) 1;
+}
+
+.action-clash .weapon {
+  animation: clash-sword 620ms cubic-bezier(.2,.8,.2,1) 1;
+}
+
+.action-clash .aura {
+  animation: clash-aura 620ms ease-out 1;
+}
+
+@keyframes clash {
+  0% { transform: translateX(-45px) rotate(-7deg); }
+  45% { transform: translateX(15px) rotate(4deg); }
+  65% { transform: translateX(-8px) rotate(-2deg); }
+  100% { transform: translateX(0) rotate(0); }
+}
+
+@keyframes clash-sword {
+  0% { transform: rotate(-75deg) translateY(-20px); }
+  45% { transform: rotate(46deg) translate(12px, -18px); }
+  100% { transform: rotate(-29deg); }
+}
+
+@keyframes clash-aura {
+  0%, 100% { opacity: 0; transform: scale(.4) rotate(0); }
+  45% { opacity: 1; transform: scale(1) rotate(20deg); }
+}
+
+.action-1 {
+  animation: skill-one 780ms ease-out 1;
+}
+
+.action-1 .weapon {
+  animation: skill-one-sword 780ms cubic-bezier(.2,.8,.2,1) 1;
+}
+
+.action-1 .aura-one {
+  animation: aura-pulse 780ms ease-out 1;
+}
+
+@keyframes skill-one {
+  0%, 100% { transform: translateX(0); }
+  35% { transform: translateX(-18px) rotate(-3deg); }
+  55% { transform: translateX(26px) rotate(5deg); }
+}
+
+@keyframes skill-one-sword {
+  0%, 100% { transform: rotate(-29deg); }
+  55% { transform: rotate(55deg) translate(20px, -10px); }
+}
+
+.action-2 {
+  animation: skill-two 900ms cubic-bezier(.2,.8,.2,1) 1;
+}
+
+.action-2 .weapon {
+  animation: skill-two-sword 900ms cubic-bezier(.2,.8,.2,1) 1;
+}
+
+.action-2 .aura-one {
+  animation: aura-pulse 900ms 80ms ease-out 1;
+}
+
+.action-2 .aura-two {
+  animation: aura-pulse 900ms 180ms ease-out 1;
+}
+
+@keyframes skill-two {
+  0% { transform: scale(1); }
+  28% { transform: translateX(-16px) scale(.96) rotate(-5deg); }
+  55% { transform: translateX(38px) scale(1.05) rotate(7deg); }
+  100% { transform: scale(1); }
+}
+
+@keyframes skill-two-sword {
+  0%, 100% { transform: rotate(-29deg); }
+  35% { transform: rotate(-100deg) translate(-20px, -20px); }
+  65% { transform: rotate(70deg) translate(30px, -30px); }
+}
+
+.action-3 {
+  animation: skill-three 1100ms cubic-bezier(.16,.75,.22,1) 1;
+}
+
+.action-3 .weapon {
+  animation: skill-three-sword 1100ms cubic-bezier(.16,.75,.22,1) 1;
+}
+
+.action-3 .aura-one {
+  animation: aura-pulse 1100ms ease-out 1;
+}
+
+.action-3 .aura-two {
+  animation: aura-pulse 1100ms 180ms ease-out 1;
+}
+
+.action-3 + .floor-shadow {
+  animation: shadow-hit 1100ms ease-out 1;
+}
+
+@keyframes skill-three {
+  0%, 100% { transform: translateX(0) scale(1); filter: brightness(1); }
+  25% { transform: translateX(-35px) rotate(-8deg) scale(.97); filter: brightness(.75); }
+  55% { transform: translateX(48px) rotate(9deg) scale(1.08); filter: brightness(1.28); }
+  72% { transform: translateX(-12px) rotate(-3deg); }
+}
+
+@keyframes skill-three-sword {
+  0%, 100% { transform: rotate(-29deg); }
+  28% { transform: rotate(-115deg) translate(-30px, -12px); }
+  58% { transform: rotate(82deg) translate(35px, -36px); }
+  75% { transform: rotate(38deg) translate(12px, -15px); }
+}
+
+@keyframes aura-pulse {
+  0%, 100% { opacity: 0; transform: scale(.25) rotate(0); }
+  45%, 58% { opacity: 0.9; transform: scale(1.15) rotate(28deg); }
+}
+
+@keyframes shadow-hit {
+  0%, 100% { transform: translateX(-50%) scale(1); opacity: 1; }
+  55% { transform: translateX(-50%) scale(.55); opacity: .5; }
+}
+
+@media (max-width: 600px) {
+  .limbus-page::before { inset: 8px; }
+  .limbus-page::after { inset: 14px; }
+
+  .showcase {
+    width: calc(100vw - 20px);
+  }
+
+  .stage {
+    height: 560px;
+  }
+
+  .title-block {
+    top: 18px;
+  }
+
+  .character {
+    width: 88vw;
+    height: 460px;
+    transform: translateX(-50%);
+    bottom: 70px;
+  }
+
+  .floor-shadow {
+    bottom: 68px;
+  }
+
+  .action-menu {
+    gap: 5px;
+  }
+
+  .action-menu button {
+    height: 54px;
+    font-size: 9px;
+    letter-spacing: 0.05em;
+  }
 }
